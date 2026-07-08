@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-noto-sc: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: #f8f9ff;
+  color: #1b1b2f;
+  font-family: var(--font-noto-sc);
+  scroll-behavior: smooth;
+}
+
+/* 全局宇宙点阵背景 */
+.cosmic-bg {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(108, 99, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(77, 171, 247, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(255, 212, 59, 0.06) 0%, transparent 40%);
+}
+
+.cosmic-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(108, 99, 255, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 99, 255, 0.25);
+  border-radius: 10px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dash-fill {
+  from { stroke-dashoffset: var(--dash-from); }
+  to { stroke-dashoffset: var(--dash-to); }
+}
